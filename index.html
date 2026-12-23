@@ -970,12 +970,13 @@ function meshOf(G,P,U,I,m){const g=new T.BufferGeometry();g.setAttribute("positi
 function paint(draw,rx=1,ry=1){const t=canvasTex(256,256,draw,rx,ry);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;return t}
 const lavaTex=()=>paint(g=>{g.fillStyle="#e8430a";g.fillRect(0,0,256,256);for(const[n,c,a]of[[90,"#ff8a12",22],[60,"#ffd23a",10],[45,"#7a1a05",14],[25,"#2a0d08",9]])for(let k=0;k<n;k++){g.fillStyle=c;g.beginPath();g.ellipse(rnd(0,256),rnd(0,256),rnd(3,a*.6),rnd(5,a*1.5),rnd(-.4,.4),0,7);g.fill()}});
 function buildMap(i){const ticks=[],G=group(S),solids=[],r=seeded(40+i*17),side=(a=26,w=80)=>[(r()<.5?-1:1)*(a+r()*w),60-r()*900];
- const M=(geo,c,x,y,z,p=G)=>{const o=add(geo,asMat(c),x,y,z,p,false);return o},many=(geo,c,n,fn)=>{const o=scatter(geo,asMat(c),n,fn);o.castShadow=false;G.add(o);return o};
+ const M=(geo,c,x,y,z,p=G)=>{const o=add(geo,asMat(c),x,y,z,p,false);return o},many=(geo,c,n,fn)=>{geo.computeBoundingBox();const bb=geo.boundingBox,o=scatter(geo,asMat(c),n,(q,k)=>{q.scale.set(1,1,1);fn(q,k);
+   const X=Math.max(3,bb.max.x*q.scale.x),Z=Math.max(3,bb.max.z*q.scale.z);if([[PADZ,12],[TZ,31]].some(([z,h])=>Math.abs(q.position.x)-X<h&&Math.abs(q.position.z-z)-Z<h))q.scale.setScalar(0)});o.castShadow=false;G.add(o);return o};
  const drift=(N,c,size,high,vel)=>{const a=new Float32Array(N*3);for(let k=0;k<N*3;k+=3){a[k]=rnd(-45,45);a[k+1]=rnd(-high,high);a[k+2]=rnd(-70,30)}const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(a,3));
   const p=new T.Points(g,new T.PointsMaterial({color:c,size,transparent:true,opacity:.8,depthWrite:false}));p.frustumCulled=false;G.add(p);const wrap=(v,lo,hi)=>v>hi?lo:v<lo?hi:v;
   ticks.push(dt=>{const[x,y,z]=vel(dt);for(let k=0;k<N*3;k+=3){a[k]=wrap(a[k]+x+Math.sin(k+clock)*dt,-45,45);a[k+1]=wrap(a[k+1]+y,-high,high);a[k+2]=wrap(a[k+2]+z,-70,30)}p.position.copy(cam.position);g.attributes.position.needsUpdate=true})};
  const gt=groundTex(i);gt.encoding=T.sRGBEncoding;M(new T.BoxGeometry(900,1,1500),new T.MeshStandardMaterial({map:gt,roughness:.95}),0,-.62,-400);
- [[PADZ,22],[TZ,52]].forEach(([z,w])=>box(w,.1,w,0x8d9096,0,-.08,z,G));
+ [[PADZ,22],[TZ,52]].forEach(([z,w])=>box(w,.1,w,0x8d9096,0,-.05,z,G));
  const cone4=(rad,h,n)=>new T.ConeGeometry(rad,h,n),rock=new T.DodecahedronGeometry(1),leaf=new T.IcosahedronGeometry(1,1),trunk=new T.CylinderGeometry(.25,.4,1,7);
  const rx=z=>-46+Math.sin(z*.012)*14+Math.sin(z*.047)*3;
  many(rock,[0x6d7468,0xa8895a,0xaab4c2,0x8a4a33,0x1c191a][i],150,o=>{let[x,z]=side(14,90);if(i===0&&Math.abs(x-rx(z))<19)x+=60;o.position.set(x,.2,z);o.scale.setScalar(.3+r()*1.4);o.rotation.set(r()*3,r()*3,0)});
@@ -1007,7 +1008,7 @@ function buildMap(i){const ticks=[],G=group(S),solids=[],r=seeded(40+i*17),side=
   [[-20,-200],[18,-420],[-6,-680]].forEach(([x,z],n)=>{const flock=[0,1,2].map(k=>{const b=group(G),w=[-1,1].map(d=>{const p=group(b);box(2,.1,.6,0x3a2618,d,0,0,p);return p});box(.5,.4,1.4,0x3a2618,0,0,0,b);return{b,w,a:k*2.1}});
    let t=n;ticks.push(dt=>{t+=dt;flock.forEach(({b,w,a},k)=>{const q=a+t*.45;b.position.set(x+Math.cos(q)*14,42+k*3,z+Math.sin(q)*14);b.rotation.y=-q;w.forEach((p,j)=>p.rotation.z=(j?1:-1)*Math.sin(t*4+k)*.35)})})});
   drift(700,0xf3d9a0,.22,14,d=>[d*16,-d*.5,0])}
- else if(i===2){for(let k=0;k<22;k++){const[x,z]=side(75,70),h=30+r()*45;M(cone4(h*.7,h,9),0x6c7688,x,h/2,z);M(cone4(h*.25,h*.36,9),0xf7faff,x,h*.83,z)}
+ else if(i===2){for(let k=0;k<22;k++){const[x,z]=side(75,70),h=30+r()*45;if(Math.abs(x)-h*.7<31&&Math.abs(z-TZ)<h*.7+31)continue;M(cone4(h*.7,h,9),0x6c7688,x,h/2,z);M(cone4(h*.25,h*.36,9),0xf7faff,x,h*.83,z)}
   const P0=Array.from({length:180},()=>side(24,60));many(cone4(2,5,8),0x1f4a36,180,(o,k)=>o.position.set(P0[k][0],2.5,P0[k][1]));many(cone4(1.3,2.2,8),0xeef5fb,180,(o,k)=>o.position.set(P0[k][0],4.6,P0[k][1]));
   M(new T.CylinderGeometry(30,30,.08,40),mat(0x9fd4ea,.05,.7),42,-.07,-420)}
  else if(i===3){const st=paint(g=>{const C=["#7a2f1f","#a4472a","#c9713f","#8e3a26","#dca46a","#b25a34","#e7c795","#94452c"];let y=0,k=0;while(y<256){const h=rnd(5,22);g.fillStyle=C[(k+=1+(Math.random()*3|0))%8];g.fillRect(0,y,256,h);g.fillStyle="#3d160c55";g.fillRect(0,y,256,2);y+=h}for(let n=0;n<130;n++){g.fillStyle=n%2?"#3d160c40":"#ffd9a830";g.fillRect(rnd(0,256),rnd(0,256),rnd(1,4),rnd(12,60))}}),
@@ -1055,7 +1056,8 @@ function launch(){save();const n=need(),got=current(),ok=got.map((v,i)=>v>=n[i+1
  [-170,-270,-360,-450,-560,-650].forEach((z,i)=>{const x=(r()-.5)*(z<-185&&z>-525?12:30),y=z<-185&&z>-525?24+r()*9:16+r()*10,o=torus(4,.35,lit(0xffc53d,1.2),x,y,z);o.castShadow=false;rings.push({o,x,y,z,hit:false})});
 /* later operations hang barrage balloons in the flight lane: you have to steer round them */
  const balloons=[];[-225,-505,-315,-405].slice(0,Math.min(4,s.m)).forEach(z=>{const x=(r()-.5)*7,g=group(S,x,20,z),b=ball(2.8,mat(0xc9503a,.5,.2),0,0,0,g,24);b.scale.set(1,.85,1.25);[-1,1].forEach(k=>box(.15,1.6,1.2,0xf1f1f1,k*2,0,2.6,g).rotation.z=k*.8);cyl(.04,.04,20,0x333333,0,-11,0,g);balloons.push({g,x,y:20,z})});
- F={map,hidden,heli,balloons,foes:[],foeT:1,t:-12,z:PADZ,x:0,y:.2,vx:0,vy:0,fuel:1,m,flame,tg,n,got,ok,rings,taken:0,boom:0,end:null,shake:0,flakT:1,last:4,
+ tg.updateMatrixWorld(true);const bld=tg.children.map(o=>new T.Box3().setFromObject(o)).filter(b=>(b.min.z+b.max.z)/2-TZ<9&&Math.abs(b.min.x+b.max.x)/2<25);
+ F={bld,map,hidden,heli,balloons,foes:[],foeT:1,t:-12,z:PADZ,x:0,y:.2,vx:0,vy:0,fuel:1,m,flame,tg,n,got,ok,rings,taken:0,boom:0,end:null,shake:0,flakT:1,last:4,
   wind:(Math.random()<.5?-1:1)*(1.2+Math.min(s.m,6)*.45+Math.max(0,n[3]-got[2])*.06),stop:ok[1]?TZ:PADZ+(TZ-PADZ)*.62,why:""};
  cam.position.set(9,3,PADZ+15);S.fog.near=140;S.fog.far=760;F.fogc=S.fog.color.getHex();S.fog.color.set(map.fog);$("spd").style.display="block";$("fhud").style.display="block";noise(1.5,.15,400)}
 function boom(hit,why){const c=F,pos=c.m.position.clone();c.boom=c.t;c.end=pos;c.why=why;c.hit=hit;S.remove(c.m);$("mark").style.display="none";
@@ -1100,8 +1102,8 @@ function flightTick(dt){const c=F;c.t+=dt;const P=c.m.position,info=$("finfo");
   else if(hitB)boom(false,"You flew into the scenery.");
   else if(c.balloons.some(q=>Math.hypot(c.x-q.x,c.y-q.y,c.z-q.z)<3.4))boom(false,"You hit a barrage balloon. Steer round them.");
   else if(c.z<=c.stop&&!c.ok[1])boom(false,"Out of fuel. The engine needs more range.");
-  else if(left<=9&&c.y<14){const off=Math.hypot(c.x,c.z-TZ),rad=8+gd*1.5;const on=off<=rad+6&&Math.abs(c.x)<=rad;c.ok[2]=c.ok[2]&&on;boom(on&&c.ok.every(v=>v),on?"":"Missed to the side. Line up earlier.")}
-  else if(c.z<TZ-30){c.ok[2]=false;boom(false,"Flew right over the target. Dive sooner.")}
+  else if(c.bld.some(b=>c.x>=b.min.x&&c.x<=b.max.x&&c.y<=b.max.y&&c.z<=b.max.z&&c.z>=b.min.z-4))boom(c.ok.every(v=>v),"");
+  else if(c.z<TZ-30){c.ok[2]=false;boom(false,c.bld.some(b=>c.x>=b.min.x&&c.x<=b.max.x)?"Flew right over the target. Dive sooner.":"Missed to the side. Line up earlier.")}
   else if(c.y<=.4&&age>2)boom(false,"Hit the ground short of the target.");
   const back=V(P.x-d.x*11,Math.max(2,P.y+3.6-d.y*7),P.z-d.z*11);if(age<1.6){cam.position.lerp(V(8,5,PADZ+16),Math.min(1,dt*2));cam.lookAt(P)}else{cam.position.lerp(back,Math.min(1,dt*6));cam.lookAt(P.x+c.vx*.15,P.y-.8+d.y*6,P.z-10)}
   cam.fov=lerp(cam.fov,boosting?88:72,Math.min(1,dt*4));cam.updateProjectionMatrix();
