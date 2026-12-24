@@ -613,11 +613,11 @@ function makeMissile(lv,st=s.style){const g=new T.Group(),[w,e,gd,h]=lv,len=2+e*
 const wingWall=texMat("corr",2,1,{color:lin(0x9aa6b8)});
 add(new T.BoxGeometry(20,.2,26),texMat("carpet",8,10),26,-.095,-1,S,false);
 const ww=(x,z,w,d,h=4.4)=>{box(w,h,d,wingWall,x,h/2,z);box(w+.04,.12,d+.04,0x2fa8ff,x,1.25,z);solid(x,z,w,d,h)};
-ww(36,-1,.4,26);ww(26,12,20,.4);ww(22,-14,12,.4);ww(33.5,-14,5,.4);box(3,1.4,.4,wingWall,29.5,3.7,-14);box(3.3,.18,.6,0xe5b800,29.5,2.95,-14);
+ww(36,-1,.4,26);ww(26,12,20,.4);ww(26,-14,20,.4);box(3,1.4,.4,wingWall,29.5,3.7,-14);box(3.3,.18,.6,0xe5b800,29.5,2.95,-14);
 ww(26,2,10,.35);ww(22,-6,4,.35);ww(29.75,-6,3.5,.35);
 [[20,.4,8],[26,.4,4],[32,.4,8]].forEach(([x,y,w])=>{for(let z=-12;z<=10;z+=5.5){box(.12,.12,1.6,0x39465c,x,4.5,z);box(.3,.05,1.4,lit(0xcfe6ff,.8),x,4.42,z)}});
 for(let z=-14;z<=12;z+=6.5)box(20,.16,.16,0x39465c,26,4.55,z);
-label("RESTRICTED",16.45,3.95,5,"#ff5d5d");label("Back door",29.5,3.6,-14.4,"#ff5d5d");
+label("RESTRICTED",16.45,3.95,5,"#ff5d5d");
 /* server racks: tall cover */
 const leds=[];
 [[22,-2],[26,-2],[30,-2]].forEach(([x,z])=>{box(1.1,2.5,2,0x1a1f29,x,1.25,z);solid(x,z,1.1,2,2.5);for(let y=.35;y<2.3;y+=.32)[-1,1].forEach(k=>{box(.02,.2,1.7,0x2b3444,x+k*.56,y,z);const l=box(.02,.05,.09,lit(Math.random()<.7?0x33ff99:0xffaa22,1.2),x+k*.575,y,z+rnd(-.7,.7));leds.push(l)})});
@@ -4505,7 +4505,7 @@ function mainMenu(){playing&&save();playing=false;const auto=peek("auto")||peek(
  panel("",[],null);$("ui").style.display="none";showTitle(()=>playIntro(()=>{if(!auto)return newGame();start(auto.s);if(!(s.over||s.strike>2||s.sus>=100))goWork()}))}
 function newGame(){start(fresh());goWork(()=>film(intro))}
 function pauseMenu(){panel(`<h2>Paused</h2>`,[["Resume",resume],["Operations overview",()=>operationsOverview(pauseMenu)],["Agent profile",()=>agentProfile(pauseMenu)],["Mission board",()=>missionBoard(pauseMenu)],["Agent database",()=>database(pauseMenu)],["Achievements",()=>achievements(pauseMenu)],["How to play",()=>howTo(pauseMenu)],["Settings",()=>settings(pauseMenu)],["New operation",()=>panel("<h2>Start over?</h2><p>This replaces your current progress.</p>",[["Yes, new game",newGame],["Back",pauseMenu]],pauseMenu)],["Main menu",mainMenu]])}
-function howTo(back){panel(`<h2>How to play</h2><p><b>Computer:</b> click once to lock the mouse · mouse look · WASD move · Shift run · E or click to use (hold to photograph) · C duck · G throw a coin · Esc menu<br><b>Phone:</b> drag on the left to walk, on the right to look, plus the on-screen buttons.</p><p><b>Each operation:</b> upgrade, tune all four parts, photograph the location, then launch and fly it in.</p><p><b>HQ systems:</b> use the Intelligence Terminal for the operations overview and Agent Profile. Change your callsign and uniform there. The Workbench Gear tab sells a signal scrambler (slower detection) and a coin pouch (one extra distraction coin per run).</p><p><b>Sneaking:</b> walls and server racks hide you. Desks and crates hide you only while ducked. A coin sends Wilson to look somewhere else. There is a back door from the runway side.</p><p><b>Flying:</b> A/D steer · W/S climb and dive · Space or Shift boost. Rings pay $40. Don't hit buildings or barrage balloons. Come down on the target.</p>`,[["Back",back]],back)}
+function howTo(back){panel(`<h2>How to play</h2><p><b>Computer:</b> click once to lock the mouse · mouse look · WASD move · Shift run · E or click to use (hold to photograph) · C duck · G throw a coin · Esc menu<br><b>Phone:</b> drag on the left to walk, on the right to look, plus the on-screen buttons.</p><p><b>Each operation:</b> upgrade, tune all four parts, photograph the location, then launch and fly it in.</p><p><b>HQ systems:</b> use the Intelligence Terminal for the operations overview and Agent Profile. Change your callsign and uniform there. The Workbench Gear tab sells a signal scrambler (slower detection) and a coin pouch (one extra distraction coin per run).</p><p><b>Sneaking:</b> walls and server racks hide you. Desks and crates hide you only while ducked. A coin sends Wilson to look somewhere else.</p><p><b>Flying:</b> A/D steer · W/S climb and dive · Space or Shift boost. Rings pay $40. Don't hit buildings or barrage balloons. Come down on the target.</p>`,[["Back",back]],back)}
 function settings(back){const again=()=>settings(back),set=(k,v)=>()=>{CFG[k]=v;applyCfg();again()};
  panel(`<h2>Settings</h2><p>Sky: <b>${CFG.weather==="Clear"?"Auto (day, sunset, evening)":CFG.weather}</b> (looks only)<br>Sound: <b>${CFG.sound?"On":"Off"}</b> · Look speed: <b>${CFG.sens}x</b> · Graphics: <b>${CFG.quality?"High":"Fast"}</b></p>`,[
   ...Object.keys(SKIES).map(w=>[w,set("weather",w)]),[CFG.sound?"Sound off":"Sound on",set("sound",!CFG.sound)],["Look speed",set("sens",CFG.sens>=1.5?.6:CFG.sens>=1?1.5:1)],["Graphics: "+(CFG.quality?"Fast":"High"),set("quality",CFG.quality?0:1)],["Back",back]],back)}
@@ -4516,7 +4516,7 @@ function database(back){panel(`<h2>Agent database</h2><p><b>DIRECTOR HAYES</b> �
 function achievements(back){panel(`<h2>Achievements</h2>${ACH.map(a=>`<p>${s.ach.includes(a[0])?"🏆":"🔒"} <b>${a[1]}</b><br><small>${a[2]}</small></p>`).join("")}`,[["Back",back]],back)}
 
 /* ========== STATIONS ========== */
-function use(){if(mode!=="play"||!near)return;reach=1;const id=near.id;if(id==="plans")return;beep(440,.06);if(id==="door")return lockpick();
+function use(){if(NIGHT||mode!=="play"||!near)return;reach=1;const id=near.id;if(id==="plans")return;beep(440,.06);if(id==="door")return lockpick();
  if(near.crew){near.crew.P.talk=600;const q=near.crew.P.g.position,dx=cam.position.x-q.x,dz=cam.position.z-q.z;zoomTo([q.x,1.55,q.z,dx,0,dz,.9,.8]);return talk(id)}
  if(mops.length)return panel("<p>Not until the floor is clean. Mop up the oil spills.</p>",[["OK",resume]]);
  zoomTo(VIEWS[id]);if(id==="intel")Z.term=true;
@@ -4533,7 +4533,7 @@ function talk(id){const done=()=>resume();
  if(id==="hayes")return panel(`<h2>Director Hayes</h2><p>“${s.sus>40?"People are asking questions about you. Be quieter in that east wing.":s.m>=5?"The campaign is done, but VIPER leaves loose ends. Take the contracts.":"We built this operation to stop threats, not create new ones. Someone inside this agency is feeding VIPER."}”</p>`,[["Understood",done],["Mission board",()=>missionBoard(resume)]]);
  if(id==="miller")return panel(`<h2>Engineer Miller</h2><p>“${current().some((v,i)=>v<need()[i+1])?"Your build is short for this target. Check the case board, then visit the bench.":"That build should do it. Tune it carefully."}”</p><p><small>Upgrades owned: ${s.lv.reduce((a,b)=>a+b,0)} · Cash: $${s.cash}</small></p>`,[["Back to work",done],["Open workbench",()=>shop()]]);
  if(s.sideContact===1)return panel(`<h2>Agent Cross</h2><p>“So you got my message. The mole signs off with Hayes's old codes. Someone wants you looking at him.”</p>`,[["Log the lead",()=>{finishSide("sideContact",175)}]]);
- panel(`<h2>Agent Cross</h2><p>“Wilson checks the racks more than the study. Throw a coin and he can't help himself. And the back door off the runway is never locked.”</p>`,[["Thanks",done]])}
+ panel(`<h2>Agent Cross</h2><p>“Wilson checks the racks more than the study. Throw a coin and he can't help himself. And the only way into that wing is the steel door.”</p>`,[["Thanks",done]])}
 function finishSide(k,pay){s[k]=2;s.cash+=pay;s.intel++;award("secret_1");panel(`<h2>Lead secured</h2><p>Evidence added to your case file. +$${pay} · Intel +1.</p>`,[["Continue",resume]])}
 function agentRank(){return s.m>=5?"LEGEND":s.m>=4?"ELITE":s.m>=2?"FIELD OPERATIVE":"RECRUIT"}
 function agentProfile(back){
@@ -4610,7 +4610,7 @@ const clamp1=group(tower,0,2,0),clamp2=group(tower,0,3.4,0);[clamp1,clamp2].forE
 box(5,2.2,4,0x8d949e,14,1.1,PADZ+4);box(5.2,.3,4.2,0x39424f,14,2.35,PADZ+4);
 /* buildings: instanced, with collision boxes for the flight */
 const CITY=[];
-{const r=seeded(99),list=[];for(let R0=-198;R0>-525;R0-=34)for(const off of[11.5,22.5])for(let x=-105;x<=105;x+=15){const lane=Math.abs(x)<8;if(r()<(lane?.8:.18))continue;const w=6+r()*5,d=6+r()*3,h=lane?6+r()*9:8+r()*r()*40;let bx=x+r()*4-2;for(const rx of[-68,-23,23,68]){const gap=w/2+6;if(Math.abs(bx-rx)<gap)bx=rx+(bx<rx?-gap:gap)}list.push([bx,R0-off+r()*2-1,w,h,d,r()])}
+{const r=seeded(99),list=[];for(let R0=-198;R0>-525;R0-=34)for(const off of[11.5,22.5])for(let x=-105;x<=105;x+=15){const lane=Math.abs(x)<8;if(r()<(lane?.8:.18))continue;const w=6+r()*5,d=6+r()*3,h=lane?6+r()*9:(8+r()*r()*40)*1.5;let bx=x+r()*4-2;for(const rx of[-68,-23,23,68]){const gap=w/2+6;if(Math.abs(bx-rx)<gap)bx=rx+(bx<rx?-gap:gap)}list.push([bx,R0-off+r()*2-1,w,h,d,r()])}
  const wm=texMat("windows",2,3,{roughness:.5,metalness:.2}),im=scatter(new T.BoxGeometry(1,1,1),wm,list.length,(o,i)=>{const[x,z,w,h,d]=list[i];o.position.set(x,h/2,z);o.scale.set(w,h,d)}),cols=[0xffffff,0xd9c4a8,0xa8c4e0,0xc8b8d0,0xe8e0d0];
  list.forEach(([x,z,w,h,d,q],i)=>{im.setColorAt(i,new T.Color(cols[Math.floor(q*5)]));CITY.push({x,z,w,h,d})});
  scatter(new T.BoxGeometry(1,1,1),mat(0x4b535f),list.length,(o,i)=>{const[x,z,w,h,d]=list[i];o.position.set(x,h+.25,z);o.scale.set(w+.5,.5,d+.5)});
@@ -4629,8 +4629,8 @@ var TRAFFIC;{const flat=(w,h,d,c,x,y,z)=>{const m=box(w,h,d,c,x,y,z);m.castShado
     box(2.02,.62,4.7,c,0,.68,0,g);
     box(1.88,.16,1.48,c,0,1.03,1.48,g);
     box(1.84,.16,.78,c,0,1.0,-1.9,g);
-    box(1.72,.48,1.62,0x17202a,0,1.22,-.18,g);
-    box(1.62,.12,1.38,0x080b10,0,1.51,-.18,g);
+    box(1.72,.48,1.62,0x7d9bb0,0,1.22,-.18,g);
+    box(1.62,.12,1.38,c,0,1.51,-.18,g);
     box(.52,.13,.68,0x20252b,0,1.16,1.47,g);
     box(.36,.05,.48,0x080a0d,0,1.24,1.45,g);
     box(1.55,.13,.08,0x090b0e,0,.72,2.39,g);
@@ -4639,14 +4639,16 @@ var TRAFFIC;{const flat=(w,h,d,c,x,y,z)=>{const m=box(w,h,d,c,x,y,z);m.castShado
     [-.78,.78].forEach(x=>{box(.42,.2,.07,lit(0xfff0c0,1),x,.83,2.37,g);box(.44,.2,.07,lit(0xff2630,1),x,.82,-2.37,g)});
     [-.91,.91].forEach(x=>box(.045,.045,2.6,0x626a73,x,.77,-.02,g));
    }else{
-    box(1.9,.7,4.2,c,0,.75,0,g);box(1.75,.65,2,0x1b2733,0,1.4,-.2,g);box(1.8,.1,1.7,c,0,1.76,-.25,g);
+    box(1.9,.7,4.2,c,0,.75,0,g);box(1.75,.65,2,0x7d9bb0,0,1.4,-.2,g);box(1.8,.1,1.7,c,0,1.76,-.25,g);
     [-.6,.6].forEach(x=>{box(.4,.2,.06,lit(0xfff4c0,1),x,.82,2.12,g);box(.4,.2,.06,lit(0xff2a20,1),x,.82,-2.12,g)});
    }
    [-.95,.95].forEach(x=>[-1.48,1.48].forEach(z=>{cyl(muscle?.46:.42,muscle?.46:.42,.3,0x111111,x,.42,z,g).rotation.z=Math.PI/2;cyl(.2,.2,.32,0xc9ced6,x,.42,z,g).rotation.z=Math.PI/2}));
-   quiet(g);return g};
+   [-.875,.875].forEach(x=>{[-.95,-.15,.62].forEach(z=>box(.05,muscle?.48:.65,.09,c,x,muscle?1.22:1.4,z,g));box(.3,.16,.18,c,x*1.24,muscle?1.12:1.2,.72,g)});
+   if(muscle){box(1.2,.24,.06,0x050608,0,.74,2.36,g);box(1.9,.08,.3,c,0,1.14,-2.2,g)}
+   g.scale.set(1.08,1.15,1.1);quiet(g);return g};
  const ped=(top,legs)=>{const g=group(),limbs=[];[-.14,.14].forEach((x,i)=>{const l=group(g,x,.9,0);cyl(.11,.09,.85,legs,0,-.42,0,l,8);box(.2,.12,.34,0x17181b,0,-.86,.06,l);limbs.push(l);
    const a=group(g,x*2.6,1.52,0);cyl(.08,.065,.65,top,0,-.3,0,a,8);ball(.075,0xd9a57e,0,-.66,0,a,8);limbs.push(a)});
-  cyl(.27,.2,.72,top,0,1.26,0,g,10).scale.z=.65;ball(.19,0xd9a57e,0,1.84,0,g,12);ball(.2,0x3a2a1c,0,1.91,-.04,g,12).scale.y=.75;g.scale.setScalar(1.3);quiet(g);return{g,limbs}};
+  cyl(.27,.2,.72,top,0,1.26,0,g,10).scale.z=.65;ball(.19,0xd9a57e,0,1.84,0,g,12);ball(.2,0x3a2a1c,0,1.91,-.04,g,12).scale.y=.75;g.scale.setScalar(.88);quiet(g);return{g,limbs}};
  const C=[0xc62828,0x1565c0,0xf2f2f2,0xffb300,0x2e7d32,0x222831];
  for(let i=0;i<28;i++){const ns=i>19,dir=i%2?1:-1;movers.push({o:car(C[i%6]),ns,dir,line:ns?NS[i%4]-dir*2:EW[i%10]+dir*2,at:rnd(0,1),v:rnd(9,15)})}
  for(let i=0;i<30;i++){const q=ped(C[(i+2)%6],i%3?0x2b3a52:0x4a4038);movers.push({o:q.g,limbs:q.limbs,ns:false,dir:i%2?1:-1,line:EW[i%10]+(i%4<2?5:-5),at:rnd(0,1),v:rnd(1.5,2.4)})}
@@ -4886,7 +4888,7 @@ const LIGHTS=[[23,-436],[23,-334],[23,-300],[-23,-300],[-23,-266]],STOPS=[[23,-3
 const sig=(i,axis,t)=>{const u=(t+i*4)%14;return axis==="z"?(u<6?"g":u<7.5?"y":"r"):(u<7.5?"r":u<12.5?"g":"y")};
 const onRoad=(x,z)=>([-68,-23,23,68].some(n=>Math.abs(x-n)<4.4)&&z<-180&&z>-525)||([0,1,2,3,4,5,6,7,8,9].some(j=>Math.abs(z-EWZ(j))<4.4)&&Math.abs(x)<112&&!(Math.abs(z+232)<5&&x<-27.4&&x>-63.6));
 /* box-shaped hitboxes that match the car bodies */
-const HW=.92,HL=2.05;
+const HW=1,HL=2.25;
 function carsTouch(x,z,a,o,b){const dx=o.x-x,dz=o.z-z,A=[[Math.cos(a),-Math.sin(a)],[Math.sin(a),Math.cos(a)]],B=[[Math.cos(b),-Math.sin(b)],[Math.sin(b),Math.cos(b)]];
  const size=(M,u,v)=>HW*Math.abs(M[0][0]*u+M[0][1]*v)+HL*Math.abs(M[1][0]*u+M[1][1]*v);
  return[...A,...B].every(([u,v])=>Math.abs(dx*u+dz*v)<size(A,u,v)+size(B,u,v))}
@@ -4929,6 +4931,7 @@ function buildDrive(){const G=group(S),b=(w,h,d,c,x,y,z,p=G)=>{const m=box(w,h,d
  const wheel=group(k,0,-.6,-.72);torus(.23,.028,0x0d0e10,0,0,0,wheel);b(.44,.035,.025,0x23262b,0,0,0,wheel);b(.035,.22,.025,0x23262b,0,-.11,0,wheel);cyl(.06,.06,.04,0x2c3038,0,0,.01,wheel).rotation.x=Math.PI/2;
  [-.21,.21].forEach(x=>{ball(.05,0x262a33,x,.09,.02,wheel,12);limb(wheel,[x,.09,.02],[x*1.7,-.24,.22],.04,.06,0x27344a)});
  const sc=document.createElement("canvas");sc.width=384;sc.height=144;const tex=new T.CanvasTexture(sc);add(new T.PlaneGeometry(.48,.18),new T.MeshBasicMaterial({map:tex,depthTest:false}),0,-.345,-.8,k,false);
+ k.children.forEach(c=>{if(c!==wheel&&Math.abs(c.position.x)>.01)c.position.x-=.4});
  k.traverse(m=>{m.castShadow=false});
  D={G,dc,k,wheel,car,heads,walkers,jay,sc:sc.getContext("2d"),tex,clock:0,lx:0,ly:0};resetDrive()}
 function resetDrive(){Object.assign(HM,{x:21,z:-490,a:Math.PI,v:0,steer:0,fines:0});Object.assign(D,{off:0,rush:0,jz:-398,msg:"",mt:0});HM.odo=0;if(HM.work){Object.assign(HM,{x:-21,z:-236,a:0});D.jz=1000}
@@ -4945,7 +4948,8 @@ function driveTick(dt,press){const M=HM,up=keys.ArrowUp|keys.KeyW,dn=keys.ArrowD
  /* one person wandering down the middle of your lane */
  if(!intro&&M.z>-455&&M.x>10)D.jz-=1.3*dt;if(D.rush){D.jz-=3*dt;D.off=Math.min(5,(D.off||0)+3.5*dt)}const jx=21+Math.sin(D.clock*.8)*.7+(D.off||0);D.jay.g.position.set(jx,0,D.jz);D.jay.g.rotation.y=D.rush?Math.PI*.75:Math.PI;const s3=Math.sin(clock*(D.rush?14:6))*(D.rush?.8:.55);D.jay.limbs.forEach((l,j)=>l.rotation.x=j===0||j===3?s3:-s3);
  if(!intro){const top=M.finalChase?17.9:13;M.v+=(up?6:0)*dt-(dn?11:0)*dt-M.v*(up?.3:.6)*dt;M.v=clamp(M.v,dn?-3:0,top);if(!up&&!dn&&M.v<.3)M.v=0;
-  M.steer+=(turn-M.steer)*Math.min(1,dt*5);M.a+=M.steer*1.25*dt*clamp(M.v/5,-1,1);
+  M.steer+=(turn-M.steer)*Math.min(1,dt*(turn?3.5:9));M.a+=M.steer*1.25*dt*clamp(M.v/5,-1,1)*(1-.35*clamp((M.v-6)/10,0,1));
+  if(!turn&&Math.abs(M.v)>.5){const q=Math.PI/2,off=Math.round(M.a/q)*q-M.a;if(Math.abs(off)<.35)M.a+=off*Math.min(1,dt*2)}
   const fx=-Math.sin(M.a),fz=-Math.cos(M.a);let x=M.x+fx*M.v*dt,z=M.z+fz*M.v*dt;
   if(!onRoad(x,z)){if(onRoad(x,M.z))z=M.z;else if(onRoad(M.x,z))x=M.x;else{x=M.x;z=M.z}M.v*=1-dt*.8}
   const crash=TRAFFIC.movers.some(m=>{if(m.limbs)return false;const o=m.o.position;return carsTouch(x,z,M.a,o,m.o.rotation.y)&&Math.hypot(x-o.x,z-o.z)<Math.hypot(M.x-o.x,M.z-o.z)});
@@ -4963,10 +4967,10 @@ function driveTick(dt,press){const M=HM,up=keys.ArrowUp|keys.KeyW,dn=keys.ArrowD
  }else D.jay.g.visible=true;
  const fx=-Math.sin(M.a),fz=-Math.cos(M.a);D.car.position.set(M.x,0,M.z);D.car.rotation.y=M.a+Math.PI;
  if(M.finalChase&&D.pursuers)D.pursuers.forEach((p,i)=>{const gap=M.chaseGap+7+i*7;p.position.set(M.x-fx*gap,0,M.z-fz*gap);p.rotation.y=M.a+Math.PI});
- const q=clamp((M.t-4)/4,0,1),e=q*q*(3-2*q),eye=V(M.x+fz*.4,1.3,M.z-fx*.4),high=V(M.x+26-M.t*2,42-M.t*2,M.z-34),dc=D.dc;
+ const q=clamp((M.t-4)/4,0,1),e=q*q*(3-2*q),eye=V(M.x,1.3,M.z),high=V(M.x+26-M.t*2,42-M.t*2,M.z-34),dc=D.dc;
  dc.aspect=innerWidth/innerHeight;dc.updateProjectionMatrix();dc.position.lerpVectors(high,eye,e);
  if(M.night){skyMat.map=skyTex("Night");skyMat.needsUpdate=true;sky2.visible=false;sun.intensity=.18;hemi.intensity=.32;S.fog.color.set(0x101c36)}
- if(q<1){dc.lookAt(M.x+fx*8*e,1,M.z+fz*8*e)}else dc.rotation.set(-.05-D.ly*.2,M.a-D.lx*.9,0,"YXZ");
+ if(q<1){dc.lookAt(M.x+fx*8*e,1,M.z+fz*8*e)}else dc.rotation.set(-.05,M.a,0,"YXZ");
  D.car.visible=q<.93;D.k.visible=!D.car.visible;D.wheel.rotation.z=M.steer*1.6;sky.position.copy(dc.position);
  HM.odo+=Math.abs(M.v)*dt;const mph=Math.round(Math.abs(M.v)*2.24),g=D.sc;g.fillStyle="#05080f";g.fillRect(0,0,384,144);g.textAlign="center";
  g.fillStyle=mph>20?"#ff5d5d":"#4df0c0";g.font="bold 82px monospace";g.fillText(mph,96,88);g.font="24px monospace";g.fillText("MPH",96,126);
@@ -5382,18 +5386,22 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,
 
 /* ========== COMMUTE: intro video, drive to work, night shift ========== */
 const PARK=[25.5,-488];let NIGHT=null;
-function playIntro(done){const w=document.createElement("div"),b=document.createElement("button");let over=false,backup=false,url="",raf=0,watch=0,v=document.createElement("video");
+function playIntro(done){const w=document.createElement("div"),v=document.createElement("video");let over=false,backup=false,url="",raf=0,watch=0,last=0,stuck=0;
  w.id="introPlayer";w.style.cssText="position:fixed;inset:0;z-index:1100;background:#000";const fit="width:100%;height:100%;object-fit:contain";
- b.textContent="Skip";b.style.cssText="position:absolute;z-index:1;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))";
- const end=()=>{if(over)return;over=true;clearTimeout(watch);clearInterval(raf);removeEventListener("keydown",key,true);v.pause();w.remove();url&&URL.revokeObjectURL(url);done()},
-  key=e=>{e.stopImmediatePropagation();e.preventDefault();if(!e.repeat&&["Space","Enter","Escape"].includes(e.code))end()};
+ const end=()=>{if(over)return;over=true;clearInterval(watch);clearInterval(raf);removeEventListener("keydown",key,true);v.pause();w.remove();url&&URL.revokeObjectURL(url);done()},
+  key=e=>{e.stopImmediatePropagation();e.preventDefault()};
  /* backup player: the same film as still pictures, for browsers or app viewers that refuse the video */
- const frames=()=>{if(over||backup)return;backup=true;clearTimeout(watch);v.onerror=v.onended=null;v.pause();v.remove();
-  const img=document.createElement("img");img.style.cssText=fit;w.append(img);let n=0,t0=Date.now();const show=()=>{const i=Math.floor((Date.now()-t0)/100);if(i>=INTRO_FRAMES.length)return end();if(i!==n||!img.src){n=i;img.src="data:image/jpeg;base64,"+INTRO_FRAMES[i]}};show();raf=setInterval(show,30)};
- v.style.cssText=fit;v.muted=true;v.playsInline=true;v.autoplay=true;v.setAttribute("playsinline","");v.setAttribute("muted","");
- v.onended=end;v.onerror=frames;b.onclick=end;addEventListener("keydown",key,true);w.append(v,b);document.body.append(w);
- try{const bin=atob(INTRO_VIDEO.split(",")[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);url=URL.createObjectURL(new Blob([u],{type:"video/mp4"}));v.src=url;const p=v.play();p&&p.catch(frames);
-  watch=setTimeout(()=>{if(!(v.currentTime>.1))frames()},3500)}catch(e){frames()}}
+ let direct=false;
+ /* try the full-quality film a second way before settling for the pictures */
+ const retry=()=>{if(over||backup)return;if(direct)return frames();direct=true;last=0;stuck=0;v.src=INTRO_VIDEO;play()};
+ const frames=()=>{if(over||backup)return;backup=true;clearInterval(watch);v.onerror=v.onended=null;v.pause();v.remove();w.onclick=null;
+  const img=document.createElement("img");img.style.cssText=fit;w.append(img);let n=-1,t0=Date.now();const show=()=>{const i=Math.floor((Date.now()-t0)/100);if(i>=INTRO_FRAMES.length)return end();if(i!==n){n=i;img.src="data:image/jpeg;base64,"+INTRO_FRAMES[i]}};show();raf=setInterval(show,30)};
+ const play=()=>{const src=v.src,p=v.play();p&&p.catch(e=>{if(e.name!=="AbortError"&&v.src===src)retry()})};
+ v.style.cssText=fit;v.muted=true;v.playsInline=true;v.autoplay=true;v.preload="auto";v.setAttribute("playsinline","");v.setAttribute("muted","");
+ v.onended=end;v.onerror=retry;w.onclick=play;addEventListener("keydown",key,true);w.append(v);document.body.append(w);
+ try{const bin=atob(INTRO_VIDEO.split(",")[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);url=URL.createObjectURL(new Blob([u],{type:"video/mp4"}));v.src=url;play();
+  /* if the picture freezes for 4 seconds while the page is visible, switch to the backup */
+  watch=setInterval(()=>{if(document.hidden)return;if(v.currentTime>last){last=v.currentTime;stuck=0}else{play();if(++stuck>=6){stuck=0;retry()}}},1000)}catch(e){retry()}}
 function objective(t,d){const h=$("hud"),x=`<b>${t}</b><small>${d}</small>`;if(h.dataset.o!==x||!h.innerHTML.startsWith("<b>"+t)){h.dataset.o=x;h.innerHTML=x}}
 function buildSite(G){const b=(w,h,d,c,x,y,z)=>{const m=box(w,h,d,c,x,y,z,G);m.castShadow=false};
  b(9,7,18,0x46566e,35,3.5,-481);b(9.4,.4,18.4,0x1c2634,35,7.2,-481);b(.2,3.4,4,0x11161f,30.45,1.7,-481);
@@ -5423,7 +5431,7 @@ function nightTick(dt){nightLook();sky.position.copy(cam.position);if(mode!=="pl
  len=Math.max(1,Math.hypot(f,r)),speed=Math.hypot(f,r)>.05?(keys.ShiftLeft||keys.ShiftRight?7:4.3):0;
  if(speed){P.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*r)/len*speed*dt;P.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*r)/len*speed*dt;bob+=dt*speed*2}
  collide(P,.38);const c=NIGHT.car.position,dx=P.x-c.x,dz=P.z-c.z,qx=Math.max(Math.abs(dx)-2.2,0),qz=Math.max(Math.abs(dz)-1.1,0),near=Math.hypot(qx,qz)<1.8;
- if(Math.abs(dx)<2.4&&Math.abs(dz)<1.3){if(2.4-Math.abs(dx)<1.3-Math.abs(dz))P.x=c.x+Math.sign(dx||1)*2.4;else P.z=c.z+Math.sign(dz||1)*1.3}
+ if(Math.abs(dx)<2.6&&Math.abs(dz)<1.3){if(2.6-Math.abs(dx)<1.3-Math.abs(dz))P.x=c.x+Math.sign(dx||1)*2.6;else P.z=c.z+Math.sign(dz||1)*1.3}
  P.x=clamp(P.x,-15.6,35.6);P.z=clamp(P.z,-35.6,13.6);if(edge&&!document.pointerLockElement)yaw-=edge*2.2*CFG.sens*dt;P.y=1.65+(speed?Math.sin(bob)*.035:0);cam.rotation.set(pitch,yaw,0,"YXZ");
  handTick(dt,false,speed);objective("Drive home","Everyone has gone. Walk to your car outside and press E.");$("tip").textContent=near?"E: get in your car":"";$("radar").style.display=$("ring").style.display="none";
  const E=!!keys.KeyE,press=E&&!NIGHT.e;NIGHT.e=E;if(press&&near){endNight();goHome();HM.t=8;HM.night=true;objective("Drive home","Follow the GPS back to your apartment.")}}
