@@ -5443,4 +5443,13 @@ function showTitle(go){const el=$("daIntro");el.classList.remove("done");documen
   el.removeEventListener("click",done);removeEventListener("keydown",done,true);el.classList.add("done");go()};
  el.addEventListener("click",done);addEventListener("keydown",done,true)}
 applyCfg();placePlans();resetGuard();refresh();redrawBoards();cam.position.set(0,3.6,10);mainMenu();requestAnimationFrame(loop);
-</script></body></html>
+</script><button id="fsBtn" type="button">⛶ Full screen</button>
+<style>#fsBtn{position:fixed;z-index:1200;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top,0px));margin:0;padding:6px 12px;font:600 13px system-ui,sans-serif;color:#fff;background:#000a;border:1px solid #fff6;border-radius:10px;cursor:pointer}</style>
+<script>(()=>{const b=document.getElementById("fsBtn"),d=document,framed=window.self!==window.top;
+ /* inside Google Sites the box may not allow full screen, so open the game in its own tab */
+ const tab=()=>window.open(location.href,"_blank");
+ b.onclick=e=>{e.stopPropagation();b.blur();if(d.fullscreenElement)return d.exitFullscreen();
+  const el=d.documentElement;if(!d.fullscreenEnabled||!el.requestFullscreen)return tab();el.requestFullscreen().catch(tab)};
+ const label=()=>b.textContent=d.fullscreenElement?"Exit full screen":"⛶ Full screen";d.addEventListener("fullscreenchange",label);
+ if(framed&&!d.fullscreenEnabled)b.textContent="⛶ Open full screen"})();</script>
+</body></html>
