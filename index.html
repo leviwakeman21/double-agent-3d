@@ -5303,7 +5303,7 @@ cv.addEventListener("pointerdown",e=>{if(mode==="film")return skipScene();if(Z&&
  try{cv.setPointerCapture(e.pointerId)}catch(_){}
  touches[e.pointerId]={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,mv:e.pointerType==="touch"&&e.clientX<innerWidth/2}});
 cv.addEventListener("pointermove",e=>{if(document.pointerLockElement===cv){if(mode==="play")look(e.movementX,e.movementY);return}
- if(e.pointerType==="mouse"&&mode==="play"){look(e.movementX,e.movementY);const u=e.clientX/innerWidth;edge=u<.08?-1:u>.92?1:0;return}
+ if(e.pointerType==="mouse"&&mode==="play"){if(e.buttons&1)look(e.movementX,e.movementY);edge=0;return}
  const t=touches[e.pointerId];if(!t)return;
  if(benchOn){spin+=(e.clientX-t.x)*.012}
  else if(mode==="flight"){drag.x=clamp((e.clientX-t.x0)/60,-1,1);drag.y=clamp((e.clientY-t.y0)/60,-1,1)}
@@ -5445,11 +5445,8 @@ function showTitle(go){const el=$("daIntro");el.classList.remove("done");documen
 applyCfg();placePlans();resetGuard();refresh();redrawBoards();cam.position.set(0,3.6,10);mainMenu();requestAnimationFrame(loop);
 </script><button id="fsBtn" type="button">⛶ Full screen</button>
 <style>#fsBtn{position:fixed;z-index:1200;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top,0px));margin:0;padding:6px 12px;font:600 13px system-ui,sans-serif;color:#fff;background:#000a;border:1px solid #fff6;border-radius:10px;cursor:pointer}</style>
-<script>(()=>{const b=document.getElementById("fsBtn"),d=document,framed=window.self!==window.top;
- /* inside Google Sites the box may not allow full screen, so open the game in its own tab */
- const tab=()=>window.open(location.href,"_blank");
- b.onclick=e=>{e.stopPropagation();b.blur();if(d.fullscreenElement)return d.exitFullscreen();
-  const el=d.documentElement;if(!d.fullscreenEnabled||!el.requestFullscreen)return tab();el.requestFullscreen().catch(tab)};
- const label=()=>b.textContent=d.fullscreenElement?"Exit full screen":"⛶ Full screen";d.addEventListener("fullscreenchange",label);
- if(framed&&!d.fullscreenEnabled)b.textContent="⛶ Open full screen"})();</script>
+<script>(()=>{const b=document.getElementById("fsBtn"),d=document;
+ if(!d.fullscreenEnabled||!d.documentElement.requestFullscreen){b.remove();return}
+ b.onclick=e=>{e.stopPropagation();b.blur();if(d.fullscreenElement)return d.exitFullscreen();d.documentElement.requestFullscreen().catch(()=>b.remove())};
+ d.addEventListener("fullscreenchange",()=>b.textContent=d.fullscreenElement?"Exit full screen":"⛶ Full screen")})();</script>
 </body></html>
